@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 
 import api from "../api/axios";
-import TutorialModal from "../components/TutorialModal";
+
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import StatCard from "../components/StatCard";
 import RecentCalls from "../components/RecentCalls";
 import EmptyState from "../components/EmptyState";
 import LogoutModal from "../components/LogoutModal";
-
+import TutorialModal from "../components/TutorialModal";
 
 import {
   HiOutlineClock,
@@ -18,24 +18,31 @@ import {
 
 import { IoPieChartOutline } from "react-icons/io5";
 
-import { formatDuration, getLastSession } from "../utils/formatTime";
+import {
+  formatDuration,
+  getLastSession,
+} from "../utils/formatTime";
 
 function Dashboard() {
   const [profile, setProfile] = useState(null);
+
   const [stats, setStats] = useState(null);
+
   const [calls, setCalls] = useState([]);
 
   const [loading, setLoading] = useState(true);
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false);
 
   const [logout, setLogout] = useState(false);
 
-  const [selectedUser, setSelectedUser] = useState("u2");
-  const [tutorial, setTutorial] = useState(false);
+  const [tutorial, setTutorial] =
+    useState(false);
 
-  const [loggedIn, setLoggedIn] = useState(true);
-  const [feedbackOpen, setFeedbackOpen] =useState(false);
+  const [selectedUser, setSelectedUser] =
+    useState("u2");
+
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -44,17 +51,23 @@ function Dashboard() {
         "x-user-id": selectedUser,
       };
 
-      const [profileRes, statsRes, callsRes] = await Promise.all([
-        api.get("/api/auth/profile", { headers }),
+      const [profileRes, statsRes, callsRes] =
+        await Promise.all([
+          api.get("/api/auth/profile", {
+            headers,
+          }),
 
-        api.get("/api/call-sessions/stats", {
-          headers,
-        }),
+          api.get("/api/call-sessions/stats", {
+            headers,
+          }),
 
-        api.get("/api/call-sessions?limit=10", {
-          headers,
-        }),
-      ]);
+          api.get(
+            "/api/call-sessions?limit=10",
+            {
+              headers,
+            }
+          ),
+        ]);
 
       setProfile(profileRes.data);
 
@@ -72,33 +85,46 @@ function Dashboard() {
     fetchData();
   }, [selectedUser]);
 
+  const handleNewCall = () => {
+    alert("Starting a new AI call...");
+  };
+
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center">
+      <div className="h-screen flex items-center justify-center text-lg font-semibold">
         Loading...
       </div>
     );
   }
-  const handleNewCall = () => {
-    alert("Starting a new AI call...");
-  };
+
   return (
-    <div className="flex bg-[#fafafa] min-h-screen">
-      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
+    <div className="flex min-h-screen bg-[#fafafa]">
+      
+      <Sidebar
+        open={sidebarOpen}
+        setOpen={setSidebarOpen}
+      />
 
       <div className="flex-1">
+        
         <Navbar
           setOpen={setSidebarOpen}
           setLogout={setLogout}
-          onTutorial={() => setTutorial(true)}
+          onTutorial={() =>
+            setTutorial(true)
+          }
           onNewCall={handleNewCall}
         />
 
         <div className="p-3 sm:p-5">
+          
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            
             <div>
+              
               <h1 className="text-2xl sm:text-3xl font-bold leading-tight">
-                Hi, {profile?.firstName} 👋 Welcome to Hintro
+                Hi, {profile?.firstName} 👋 Welcome to
+                Hintro
               </h1>
 
               <p className="text-sm sm:text-base text-gray-500 mt-2">
@@ -107,18 +133,28 @@ function Dashboard() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+              
               <select
                 value={selectedUser}
-                onChange={(e) => setSelectedUser(e.target.value)}
-                className="border px-4 py-2 rounded-lg text-sm w-full sm:w-auto cursor-pointer"
+                onChange={(e) =>
+                  setSelectedUser(
+                    e.target.value
+                  )
+                }
+                className="border px-4 py-2 rounded-lg text-sm w-full sm:w-auto bg-white"
               >
-                <option value="u1">u1</option>
-                <option value="u2">u2</option>
+                <option value="u1">
+                  Empty User
+                </option>
+
+                <option value="u2">
+                  Active User
+                </option>
               </select>
 
               <button
-                className="bg-black text-white px-5 py-3 rounded-lg text-sm w-full sm:w-auto cursor-pointer"
                 onClick={handleNewCall}
+                className="bg-black text-white px-5 py-3 rounded-lg text-sm w-full sm:w-auto"
               >
                 Start New Call
               </button>
@@ -126,6 +162,7 @@ function Dashboard() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-8">
+            
             <StatCard
               icon={<IoPieChartOutline />}
               title="Total Sessions"
@@ -136,7 +173,9 @@ function Dashboard() {
             <StatCard
               icon={<HiOutlineClock />}
               title="Average Duration"
-              value={formatDuration(stats?.averageDuration)}
+              value={formatDuration(
+                stats?.averageDuration
+              )}
               bg="bg-cyan-100 text-cyan-600"
             />
 
@@ -150,14 +189,17 @@ function Dashboard() {
             <StatCard
               icon={<HiOutlineCalendar />}
               title="Last Session"
-              value={getLastSession(stats?.lastSession)}
+              value={getLastSession(
+                stats?.lastSession
+              )}
               bg="bg-purple-100 text-purple-600"
             />
           </div>
-          
+
           <div className="mt-12">
-            <h2 className="text-2xl font-semibold mb-8 text-center">
-              Recent calls
+            
+            <h2 className="text-xl sm:text-2xl font-semibold mb-6 text-center">
+              Recent Calls
             </h2>
 
             {calls.length === 0 ? (
@@ -168,11 +210,17 @@ function Dashboard() {
           </div>
         </div>
       </div>
-      {feedbackOpen && <FeedbackModal setFeedbackOpen={setFeedbackOpen} />}
-      {tutorial && <TutorialModal setTutorial={setTutorial} />}
 
       {logout && (
-        <LogoutModal setLogout={setLogout} setLoggedIn={setLoggedIn} />
+        <LogoutModal
+          setLogout={setLogout}
+        />
+      )}
+
+      {tutorial && (
+        <TutorialModal
+          setTutorial={setTutorial}
+        />
       )}
     </div>
   );

@@ -6,6 +6,9 @@ import Navbar from "../components/Navbar";
 function FeedbackHistory() {
   const [feedbacks, setFeedbacks] = useState([]);
 
+  const [sidebarOpen, setSidebarOpen] =
+    useState(false);
+
   useEffect(() => {
     const storedFeedbacks =
       JSON.parse(localStorage.getItem("feedbacks")) || [];
@@ -16,11 +19,14 @@ function FeedbackHistory() {
   return (
     <div className="flex min-h-screen bg-[#fafafa]">
       
-      <Sidebar open={true} setOpen={() => {}} />
+      <Sidebar
+        open={sidebarOpen}
+        setOpen={setSidebarOpen}
+      />
 
       <div className="flex-1">
         
-        <Navbar />
+        <Navbar setOpen={setSidebarOpen} />
 
         <div className="p-4 sm:p-6">
           
