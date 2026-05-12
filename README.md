@@ -11,7 +11,7 @@ A responsive frontend dashboard built for the Hintro Frontend Internship Assignm
 Add your deployed link here:
 
 ```bash
-https://your-vercel-link.vercel.app
+https://hintro-assignment-nine.vercel.app/
 ```
 
 ---
